@@ -1,0 +1,42 @@
+[project]
+name = "testing_fpga_tool"
+board = "basys3"
+top = "dev_top"
+
+[languages]
+systemverilog = "2017"
+
+[dev]
+baud = 115200
+max_payload = 64
+
+[[dev.command]]
+name = "ping"
+opcode = 0x01
+
+[[dev.command]]
+name = "echo"
+opcode = 0x02
+request = [{ name = "data", type = "bytes" }]
+response = [{ name = "data", type = "bytes" }]
+
+[[dev.command]]
+name = "sumsq"
+opcode = 0x03
+request = [{ name = "values", type = "i32", count = "auto" }]
+response = [{ name = "result", type = "i64" }]
+
+[[dev.command]]
+name = "dot"
+opcode = 0x04
+request = [
+    { name = "a", type = "i32", count = "auto" },
+    { name = "b", type = "i32", count = "auto" },
+]
+response = [{ name = "result", type = "i64" }]
+
+[[dev.command]]
+name = "mat4x4"
+opcode = 0x05
+request = [{ name = "a", type = "i8", count = 16 }, { name = "b", type = "i8", count = 16 }]
+response = [{ name = "result", type = "i32", count = 16 }]

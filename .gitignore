@@ -1,0 +1,16 @@
+**
+!*/
+!.gitignore
+!fpga.toml
+!README.md
+!rtl/**
+!tb/**
+!constraints/**
+!scripts/**
+!host/**
+!.vscode/**
+!Makefile
+!GUIDE.md
+
+# Vivado scratch directories are generated.
+**/.Xil/
